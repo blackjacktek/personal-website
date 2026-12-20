@@ -1296,3 +1296,5 @@ h3 { font-weight: 600; }
 @media (max-width: 600px) {
   .co-level-head { flex-direction: column; gap: 6px; }
 }
+.co-process .fproc-card img { aspect-ratio: 4/5; }
+@media (max-width: 960px) { .co-process .fproc-card img { aspect-ratio: 4/5; max-height: 520px; } }
