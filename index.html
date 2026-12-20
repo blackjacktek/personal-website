@@ -22,6 +22,25 @@
 </head>
 <body>
 
+<!-- COACHING PROMO BANNER -->
+<div class="promo-bar" id="promo-bar">
+  <a class="promo-link" href="coaching.html">
+    <span class="promo-tag">[ NEW ]</span>
+    <span class="promo-text"><strong>Creator Studio 1:1</strong> <span class="promo-sep">·</span> Learn to create <em>cinematic</em> tech content, one-on-one with me. <span class="promo-hide-sm">Founding price for the first 5 students.</span></span>
+    <span class="promo-cta">Apply <span aria-hidden="true">→</span></span>
+  </a>
+  <button class="promo-close" id="promo-close" aria-label="Close banner">×</button>
+</div>
+<script>
+  (function(){
+    var b=document.getElementById('promo-bar');
+    try{ if(localStorage.getItem('promoCoachingClosed')==='1'){ b.remove(); return; } }catch(e){}
+    document.getElementById('promo-close').addEventListener('click',function(){
+      b.remove(); try{ localStorage.setItem('promoCoachingClosed','1'); }catch(e){}
+    });
+  })();
+</script>
+
 <!-- ══════════════════════════════════════
      NAV
 ══════════════════════════════════════ -->
