@@ -1284,6 +1284,12 @@ h3 { font-weight: 600; }
 .co-field input:focus, .co-field select:focus, .co-field textarea:focus { outline: none; border-color: var(--accent); }
 .co-field textarea { resize: vertical; }
 .co-form-note { font-size: 12px; color: var(--muted); text-align: center; }
+.co-form-note a { color: var(--accent); }
+.co-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.co-form-done { justify-content: center; gap: 14px; }
+.co-form-done h3 { font-size: 28px; letter-spacing: -.6px; line-height: 1.15; }
+.co-form-done p { color: var(--text2); line-height: 1.7; }
+.co-form[hidden] { display: none; }
 
 @media (max-width: 960px) {
   .co-hero-grid { gap: 8px; margin-top: 40px; }
