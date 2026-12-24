@@ -349,9 +349,10 @@
     <p>Tell me where you are and where you want to go. I read every application myself and reply within 48 hours with the level that fits you. Founding prices are open for the first 5 students.</p>
     <p class="co-apply-alt">Prefer Instagram? DM <strong>STUDIO</strong> to <a href="http://instagram.com/BlackjackTek" target="_blank" rel="noopener">@blackjacktek</a>.</p>
   </div>
-  <form class="facet-buy-card co-form" id="apply-form" action="https://formsubmit.co/blackjacktek@gmail.com" method="POST">
-    <input type="text" name="_honey" class="co-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+  <form class="facet-buy-card co-form" id="apply-form">
+    <input type="checkbox" name="botcheck" class="co-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
     <div class="co-field"><label for="f-name">Your name</label><input id="f-name" name="name" required autocomplete="name" /></div>
+    <div class="co-field"><label for="f-email">Your email</label><input id="f-email" name="email" type="email" required autocomplete="email" /></div>
     <div class="co-field"><label for="f-handle">Instagram or TikTok handle</label><input id="f-handle" name="handle" placeholder="@" required /></div>
     <div class="co-field"><label for="f-level">Level you're interested in</label>
       <select id="f-level" name="level">
@@ -432,18 +433,21 @@
     });
   });
 
-  // Application form: sends directly from the page (FormSubmit), no email app needed
+  // Application form: sends directly from the page (Web3Forms), no email app needed
+  const WEB3FORMS_KEY = 'cd55e5fd-f792-4b5d-8ede-9071277bf9f1';
   const applyForm = document.getElementById('apply-form');
   applyForm.addEventListener('submit', async e=>{
     e.preventDefault();
     const f = e.target;
-    if (f.elements['_honey'].value) return;
+    if (f.elements['botcheck'].checked) return;
     const v = n => (f.elements[n].value || '').trim();
     const btn = f.querySelector('button[type="submit"]');
     const note = document.getElementById('apply-note');
     const data = {
-      _subject: 'Creator Studio 1:1 application: ' + v('name'),
-      _template: 'table',
+      access_key: WEB3FORMS_KEY,
+      subject: 'Creator Studio 1:1 application: ' + v('name'),
+      from_name: 'Blackjacktek coaching form',
+      email: v('email'),
       'Name': v('name'),
       'Handle': v('handle'),
       'Level': v('level'),
@@ -453,20 +457,25 @@
     };
     btn.disabled = true;
     btn.textContent = 'Sending…';
+    const ctrl = new AbortController();
+    const timer = setTimeout(()=>ctrl.abort(), 20000);
     try {
-      const res = await fetch('https://formsubmit.co/ajax/blackjacktek@gmail.com', {
+      const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(data)
+        body: JSON.stringify(data),
+        signal: ctrl.signal
       });
       const out = await res.json().catch(()=>({}));
-      if (!res.ok || String(out.success) !== 'true') throw new Error(out.message || 'send failed');
+      if (!res.ok || out.success !== true) throw new Error(out.message || 'send failed');
       f.hidden = true;
       document.getElementById('apply-done').hidden = false;
     } catch (err) {
       btn.disabled = false;
       btn.textContent = 'Send application →';
       note.innerHTML = 'Something went wrong sending your application. Please DM <strong>STUDIO</strong> to <a href="http://instagram.com/BlackjackTek" target="_blank" rel="noopener">@blackjacktek</a> on Instagram instead.';
+    } finally {
+      clearTimeout(timer);
     }
   });
 </script>
