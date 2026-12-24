@@ -765,6 +765,7 @@ h3 { font-weight: 600; }
 }
 .mobile-tab svg { width: 22px; height: 22px; }
 .mobile-tab.active { color: var(--accent); }
+.mobile-tab--coaching, .mobile-tab--coaching:hover { color: var(--accent); font-weight: 600; }
 .mobile-tab:hover  { color: var(--text); }
 
 /* ═══════════════════════════════════════
@@ -1255,7 +1256,9 @@ h3 { font-weight: 600; }
 }
 
 .co-compare { max-width: 1200px; margin: 0 auto; padding: 60px 24px; }
-.co-table-wrap { overflow-x: auto; }
+.co-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.co-swipe-hint { display: none; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+@media (max-width: 800px) { .co-swipe-hint { display: block; } }
 .co-table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 640px; }
 .co-table th {
   text-align: left; padding: 16px; font-size: 22px; font-weight: 700; letter-spacing: -.5px;
