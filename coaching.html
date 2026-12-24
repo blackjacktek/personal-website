@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=20261220" />
+  <link rel="stylesheet" href="style.css?v=20261224" />
   <link rel="icon" type="image/png" href="brand/favicon.png" />
   <script>
     (function(){
@@ -349,7 +349,8 @@
     <p>Tell me where you are and where you want to go. I read every application myself and reply within 48 hours with the level that fits you. Founding prices are open for the first 5 students.</p>
     <p class="co-apply-alt">Prefer Instagram? DM <strong>STUDIO</strong> to <a href="http://instagram.com/BlackjackTek" target="_blank" rel="noopener">@blackjacktek</a>.</p>
   </div>
-  <form class="facet-buy-card co-form" id="apply-form">
+  <form class="facet-buy-card co-form" id="apply-form" action="https://formsubmit.co/blackjacktek@gmail.com" method="POST">
+    <input type="text" name="_honey" class="co-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
     <div class="co-field"><label for="f-name">Your name</label><input id="f-name" name="name" required autocomplete="name" /></div>
     <div class="co-field"><label for="f-handle">Instagram or TikTok handle</label><input id="f-handle" name="handle" placeholder="@" required /></div>
     <div class="co-field"><label for="f-level">Level you're interested in</label>
@@ -364,8 +365,13 @@
     <div class="co-field"><label for="f-goal">What do you want to achieve in the next 6 months?</label><textarea id="f-goal" name="goal" rows="3" required></textarea></div>
     <div class="co-field"><label for="f-hours">Hours per week you can commit</label><input id="f-hours" name="hours" placeholder="e.g. 5" /></div>
     <button type="submit" class="btn btn-primary btn-lg fbuy-btn">Send application →</button>
-    <p class="co-form-note">This opens your email app with your answers filled in, ready to send.</p>
+    <p class="co-form-note" id="apply-note">I read every application myself and reply within 48 hours.</p>
   </form>
+  <div class="facet-buy-card co-form co-form-done" id="apply-done" hidden>
+    <span class="label">[ Received ]</span>
+    <h3>Thanks, your application is in.</h3>
+    <p>I'll read it myself and reply within 48 hours. Keep an eye on your Instagram DMs too.</p>
+  </div>
 </section>
 
 <!-- FINAL CTA -->
@@ -426,21 +432,42 @@
     });
   });
 
-  // Application form: opens the visitor's mail app with answers filled in
-  document.getElementById('apply-form').addEventListener('submit', e=>{
+  // Application form: sends directly from the page (FormSubmit), no email app needed
+  const applyForm = document.getElementById('apply-form');
+  applyForm.addEventListener('submit', async e=>{
     e.preventDefault();
     const f = e.target;
+    if (f.elements['_honey'].value) return;
     const v = n => (f.elements[n].value || '').trim();
-    const body = [
-      'Name: ' + v('name'),
-      'Handle: ' + v('handle'),
-      'Level: ' + v('level'),
-      'Niche and gear: ' + v('niche'),
-      'Goal (6 months): ' + v('goal'),
-      'Hours per week: ' + v('hours')
-    ].join('\n');
-    const subject = 'Creator Studio 1:1 application: ' + v('name');
-    window.location.href = 'mailto:blackjacktek@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    const btn = f.querySelector('button[type="submit"]');
+    const note = document.getElementById('apply-note');
+    const data = {
+      _subject: 'Creator Studio 1:1 application: ' + v('name'),
+      _template: 'table',
+      'Name': v('name'),
+      'Handle': v('handle'),
+      'Level': v('level'),
+      'Niche and gear': v('niche'),
+      'Goal (6 months)': v('goal'),
+      'Hours per week': v('hours')
+    };
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+    try {
+      const res = await fetch('https://formsubmit.co/ajax/blackjacktek@gmail.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      const out = await res.json().catch(()=>({}));
+      if (!res.ok || String(out.success) !== 'true') throw new Error(out.message || 'send failed');
+      f.hidden = true;
+      document.getElementById('apply-done').hidden = false;
+    } catch (err) {
+      btn.disabled = false;
+      btn.textContent = 'Send application →';
+      note.innerHTML = 'Something went wrong sending your application. Please DM <strong>STUDIO</strong> to <a href="http://instagram.com/BlackjackTek" target="_blank" rel="noopener">@blackjacktek</a> on Instagram instead.';
+    }
   });
 </script>
 </body>
